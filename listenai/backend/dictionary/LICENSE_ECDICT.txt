@@ -1,0 +1,9 @@
+Offline dictionary data source: ECDICT
+https://github.com/skywind3000/ECDICT
+
+License: MIT License
+Copyright (c) ECDICT contributors
+
+This package contains a derived subset (wordlist.csv / surface_lemma.json -> ecdict.db)
+from the ECDICT project. The MIT License text is available at:
+https://github.com/skywind3000/ECDICT/blob/master/LICENSE

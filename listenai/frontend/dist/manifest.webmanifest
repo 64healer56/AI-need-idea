@@ -1,0 +1,14 @@
+{
+  "name": "ListenAI — 智能英语听力助手",
+  "short_name": "ListenAI",
+  "description": "后台录音、英文转写、中文翻译与 AI 学习",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#11151B",
+  "theme_color": "#A66B43",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

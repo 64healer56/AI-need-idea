@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   ListenAI — Cinematic Editorial Design System
+   Luxury Minimalism · Atmospheric Interface · Magazine Aesthetic
+   ============================================================ */
+
+:root {
+  /* 色彩体系 —— 冷色调、低饱和度 */
+  --bg-base: #11151B;
+  --bg-raised: #1C232D;
+  --mist: #87909B;
+  --silver: #C5CBD1;
+  --white: #F4F5F6;
+  --bluegrey: #596A7A;
+  --accent: #A9B9C8;
+  --warm-glow: #C9A98A;
+
+  --text-primary: #F2F3F5;
+  --text-secondary: #929BA6;
+  --text-muted: #626C77;
+
+  --hairline: rgba(197, 203, 209, 0.12);
+  --hairline-strong: rgba(197, 203, 209, 0.22);
+  --glass: rgba(28, 35, 45, 0.55);
+  --glass-light: rgba(197, 203, 209, 0.06);
+
+  --shadow-soft: 0 8px 40px rgba(0, 0, 0, 0.25);
+
+  /* 氛围（冷色电影版） */
+  --bg-glow-1: rgba(169, 185, 200, 0.18);
+  --bg-glow-2: rgba(89, 106, 122, 0.15);
+  --bg-glow-3: rgba(28, 35, 45, 0.9);
+  --bg-gradient: linear-gradient(160deg, #151A21 0%, #11151B 45%, #0D1116 100%);
+  --light-streak-1: rgba(197, 203, 209, 0.05);
+  --light-streak-2: rgba(169, 185, 200, 0.08);
+  --light-streak-3: rgba(197, 203, 209, 0.04);
+  --nav-gradient: linear-gradient(180deg, rgba(17, 21, 27, 0.9) 0%, transparent 100%);
+  --mobile-nav-bg: rgba(17, 21, 27, 0.88);
+  --hero-glow: radial-gradient(ellipse 55% 45% at 68% 35%, rgba(169, 185, 200, 0.13) 0%, transparent 65%);
+  --btn-bg: rgba(28, 35, 45, 0.5);
+  --btn-hover-bg: rgba(197, 203, 209, 0.1);
+  --wave-low: rgba(197, 203, 209, 0.15);
+  --wave-mid: rgba(244, 245, 246, 0.85);
+
+  /* 排版 */
+  --font-display: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', serif;
+  --font-body: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* 节奏 */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+
+  --reading-size: 16px;
+}
+
+/* ============================================================
+   暖色方案 —— Warm Oriental Minimalism
+   暖白 · 米色 · 陶土棕 · 东方极简（与冷色版共用排版与组件）
+   ============================================================ */
+[data-theme="warm"] {
+  --bg-base: #F7F3EE;
+  --bg-raised: #FFFFFF;
+  --mist: #82796F;
+  --silver: #8B7F72;
+  --white: #2A2520;          /* 标题文字（原 text-white 语义） */
+  --bluegrey: #C49A78;
+  --accent: #A66B43;         /* 陶土棕品牌色 */
+  --warm-glow: #E9D3BE;
+
+  --text-primary: #29251F;
+  --text-secondary: #7C7268;
+  --text-muted: #A3978B;
+
+  --hairline: rgba(166, 107, 67, 0.16);
+  --hairline-strong: rgba(166, 107, 67, 0.30);
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-light: rgba(166, 107, 67, 0.05);
+  --shadow-soft: 0 8px 40px rgba(166, 107, 67, 0.12);
+
+  --bg-glow-1: rgba(196, 154, 120, 0.20);
+  --bg-glow-2: rgba(233, 211, 190, 0.28);
+  --bg-glow-3: rgba(247, 243, 238, 0.9);
+  --bg-gradient: linear-gradient(160deg, #FBF8F4 0%, #F7F3EE 45%, #EFE6DC 100%);
+  --light-streak-1: rgba(166, 107, 67, 0.05);
+  --light-streak-2: rgba(196, 154, 120, 0.08);
+  --light-streak-3: rgba(166, 107, 67, 0.04);
+  --nav-gradient: linear-gradient(180deg, rgba(247, 243, 238, 0.96) 0%, transparent 100%);
+  --mobile-nav-bg: rgba(247, 243, 238, 0.94);
+  --hero-glow: radial-gradient(ellipse 55% 45% at 68% 35%, rgba(196, 154, 120, 0.20) 0%, transparent 65%);
+  --btn-bg: rgba(255, 255, 255, 0.6);
+  --btn-hover-bg: rgba(166, 107, 67, 0.08);
+  --wave-low: rgba(166, 107, 67, 0.18);
+  --wave-mid: rgba(166, 107, 67, 0.85);
+}
+
+/* Tailwind v4 主题映射，使 text-accent / border-hairline 等类名生效 */
+@theme inline {
+  --color-base: var(--bg-base);
+  --color-raised: var(--bg-raised);
+  --color-mist: var(--mist);
+  --color-silver: var(--silver);
+  --color-white: var(--white);
+  --color-bluegrey: var(--bluegrey);
+  --color-accent: var(--accent);
+  --color-warm-glow: var(--warm-glow);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+/* 注意：不使用未分层的 * { padding: 0 } 重置。
+   未分层样式优先级高于 Tailwind 的 @layer utilities，会覆盖 pt- 与 px- 等工具类。
+   Tailwind v4 的 preflight 已包含完整 reset。 */
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+button { font-family: inherit; }
+
+/* ---------- 电影感背景氛围（纯 CSS，无外部图片） ---------- */
+.cinematic-bg {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 55% at 72% 28%, var(--bg-glow-1) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 40% at 20% 75%, var(--bg-glow-2) 0%, transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 110%, var(--bg-glow-3) 0%, transparent 70%),
+    var(--bg-gradient);
+}
+
+/* 水平光线拖影 */
+.cinematic-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0%, var(--light-streak-1) 18%, transparent 34%),
+    linear-gradient(90deg, transparent 30%, var(--light-streak-2) 52%, transparent 68%),
+    linear-gradient(90deg, transparent 62%, var(--light-streak-3) 84%, transparent 100%);
+  background-size: 200% 1px, 180% 2px, 220% 1px;
+  background-position: 0 32%, 0 48%, 0 66%;
+  background-repeat: no-repeat;
+  animation: light-drift 18s ease-in-out infinite alternate;
+}
+
+/* 细腻颗粒质感 */
+.cinematic-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes light-drift {
+  0% { background-position: -10% 32%, 15% 48%, -5% 66%; }
+  100% { background-position: 25% 32%, 55% 48%, 35% 66%; }
+}
+
+/* ---------- 杂志排版元素 ---------- */
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hairline {
+  height: 1px;
+  background: var(--hairline);
+}
+
+/* ---------- 玻璃组件 ---------- */
+.glass-panel {
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ---------- 按钮 ---------- */
+.btn-cinema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--btn-bg);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+  color: var(--white);
+  padding: 14px 32px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-cinema:hover {
+  background: var(--btn-hover-bg);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-cinema:active { transform: scale(0.99); }
+
+.btn-cinema:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- 导航 ---------- */
+.nav-link {
+  position: relative;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover { color: var(--silver); }
+
+.nav-link.active { color: var(--white); }
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ---------- 动画 ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.fade-up { animation: fade-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fade-in { animation: fade-in 0.8s ease both; }
+.breathe { animation: breathe 3s ease-in-out infinite; }
+.slow-zoom { animation: slow-zoom 30s ease-in-out infinite alternate; }
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bluegrey); }
+
+/* ---------- 表单 ---------- */
+input, textarea {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus { border-color: var(--accent); }
+
+input::placeholder { color: var(--text-muted); }
+
+/* ---------- 响应式文字缩放 ---------- */
+@media (max-width: 768px) {
+  .display-title { font-size: clamp(2.5rem, 12vw, 4rem); }
+}

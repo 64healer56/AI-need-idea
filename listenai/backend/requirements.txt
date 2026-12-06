@@ -1,0 +1,39 @@
+# ListenAI 后端依赖
+# Python 3.10+ （已在 3.13 验证）
+
+# Web 框架
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+python-multipart>=0.0.9
+
+# 数据库
+sqlalchemy[asyncio]>=2.0.30
+aiosqlite>=0.20.0
+greenlet>=3.0.0
+
+# 音频采集与处理
+sounddevice>=0.5.1
+soundcard>=0.4.3
+soundfile>=0.12.1
+numpy>=1.26.0
+pydub>=0.6.0
+
+# 语音识别（faster-whisper 内含 ctranslate2）
+faster-whisper>=1.1.0
+# HuggingFace Hub（faster-whisper 下载模型需要）
+huggingface-hub>=0.24.0
+# 注意：本项目通过 soundfile 解码音频为 numpy 数组传入 Whisper，
+# 绕开 PyAV 解码路径，因此兼容 PyAV 19.x（Python 3.13 环境）。
+# 不要降级 PyAV 到 14.x 以下（无 Python 3.13 预编译包，源码编译会失败）。
+
+# VAD 语音活动检测
+silero-vad>=5.1.2
+
+# LLM API 客户端（OpenAI 兼容，可对接 DeepSeek/通义/Ollama 等）
+httpx>=0.27.0
+openai>=1.40.0
+
+# 工具
+python-dotenv>=1.0.1
